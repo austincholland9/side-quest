@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/*
+ * Side Quest design tokens. Colors were sampled from the reference
+ * screenshots (New quest form and the quest card over the map).
+ */
+@theme {
+  /* Panels */
+  --color-panel: #202347;
+  --color-panel-deep: #171a36;
+  --color-card: #2c314a;
+  --color-field: #303551;
+  --color-field-line: #414465;
+
+  /* Accents */
+  --color-pink: #e87aae;
+  --color-pink-soft: #f09cc2;
+  --color-pink-deep: #51243c;
+
+  /* Text */
+  --color-ink: #ffffff;
+  --color-ink-muted: #a2a0b0;
+
+  /* Map */
+  --color-map-block: #99a5c5;
+  --color-map-street: #c3cad7;
+  --color-map-road: #e8ebf1;
+  --color-map-park: #96b989;
+  --color-map-water: #5498c1;
+
+  /* Type */
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+
+  /* Square corners everywhere */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+
+  /* Layout */
+  --spacing-tap: 44px;
+  --spacing-bar: 64px;
+}
+
+html {
+  background: var(--color-panel-deep);
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-panel-deep);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+}
+
+/* Inputs at 16px or more stop iOS from zooming in on focus. */
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-pink);
+  outline-offset: 2px;
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+@utility eyebrow {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.875rem;
+}
+
+/* Outlined condensed label used on the map, like distance under a pin. */
+@utility map-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-ink);
+  paint-order: stroke fill;
+  -webkit-text-stroke: 4px var(--color-panel-deep);
+}
+
+/*
+ * A flat city grid drawn in CSS, standing in for the map until SQ-4.
+ * Blocks, minor streets, a main road and a park, in the map palette.
+ */
+@utility city-backdrop {
+  background-color: var(--color-map-block);
+  background-image:
+    linear-gradient(var(--color-map-road) 0 0),
+    linear-gradient(90deg, transparent 47%, var(--color-map-road) 47% 53%, transparent 53%),
+    radial-gradient(circle at 80% 18%, var(--color-map-park) 0 9%, transparent 9.5%),
+    linear-gradient(var(--color-map-street) 0 6px, transparent 6px),
+    linear-gradient(90deg, var(--color-map-street) 0 6px, transparent 6px);
+  background-size:
+    100% 14px,
+    100% 100%,
+    100% 100%,
+    100% 92px,
+    76px 100%;
+  background-position:
+    0 38%,
+    0 0,
+    0 0,
+    0 0,
+    0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Quest card slides up into place. Disabled by the reduced-motion rule above. */
+@keyframes card-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
