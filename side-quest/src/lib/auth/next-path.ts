@@ -15,6 +15,8 @@ export function isPublicPath(pathname: string): boolean {
     pathname === "/login" ||
     pathname.startsWith("/login/") ||
     pathname.startsWith("/auth/") ||
-    pathname.startsWith("/i/")
+    pathname.startsWith("/i/") ||
+    // Android reads /.well-known/assetlinks.json to verify the app.
+    pathname.startsWith("/.well-known/")
   );
 }

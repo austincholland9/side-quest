@@ -12,7 +12,7 @@
     "test:watch": "vitest",
     "check": "npm run typecheck && npm run lint && npm run test",
     "db:new": "supabase migration new",
-    "db:push": "supabase db push",
+    "db:push": "supabase db push --remote",
     "db:types": "supabase gen types typescript --linked > src/lib/supabase/database.types.ts",
     "test:db": "bash scripts/test-db.sh"
   },

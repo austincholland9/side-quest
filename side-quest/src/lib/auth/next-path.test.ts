@@ -30,6 +30,7 @@ describe("isPublicPath", () => {
     expect(isPublicPath("/login")).toBe(true);
     expect(isPublicPath("/auth/confirm")).toBe(true);
     expect(isPublicPath("/i/token")).toBe(true);
+    expect(isPublicPath("/.well-known/assetlinks.json")).toBe(true);
   });
 
   it("protects everything else", () => {
