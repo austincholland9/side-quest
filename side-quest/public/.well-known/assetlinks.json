@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.questmates",
+      "sha256_cert_fingerprints": ["54:2A:95:3C:68:23:31:A7:D2:31:47:05:BB:84:3C:AD:35:6D:69:7D:E1:27:20:E7:9C:8E:CD:5C:9D:74:E4:A2"]
+    }
+  }
+]
